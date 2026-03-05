@@ -1,11 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { TaskStatus } from './task-status.enum';
 import { TasksController } from './tasks.controller';
-import { TasksService } from './tasks.service';
+import { TasksService } from './tasks.service'; // required as provider
 
 describe('TasksController', () => {
     let controller: TasksController;
-    let service: TasksService;
 
     beforeEach(async () => {
         const module: TestingModule = await Test.createTestingModule({
@@ -14,7 +13,6 @@ describe('TasksController', () => {
         }).compile();
 
         controller = module.get<TasksController>(TasksController);
-        service = module.get<TasksService>(TasksService);
     });
 
     it('should be defined', () => {
